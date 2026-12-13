@@ -1,0 +1,101 @@
+{
+  "name": "Profile",
+  "type": "object",
+  "properties": {
+    "display_name": {
+      "type": "string",
+      "description": "Name shown inside the app"
+    },
+    "time_per_day": {
+      "type": "string",
+      "enum": [
+        "10",
+        "20",
+        "40"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "blue"
+      ],
+      "default": "20",
+      "description": "Minutes the person can realistically give today"
+    },
+    "focus_areas": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "food_preferences": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "caregiving": {
+      "type": "boolean",
+      "default": false
+    },
+    "weight_tracking": {
+      "type": "boolean",
+      "default": false
+    },
+    "rewards": {
+      "type": "boolean",
+      "default": false
+    },
+    "reminders": {
+      "type": "boolean",
+      "default": false
+    },
+    "onboarded": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "display_name"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

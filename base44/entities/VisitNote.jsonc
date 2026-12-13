@@ -1,0 +1,65 @@
+{
+  "name": "VisitNote",
+  "type": "object",
+  "properties": {
+    "visit_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "doctor_label": {
+      "type": "string",
+      "description": "Optional, e.g. gynaecologist or clinic name"
+    },
+    "advice": {
+      "type": "string",
+      "description": "What the doctor said, in the person's own words"
+    },
+    "next_steps": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "visit_date"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
